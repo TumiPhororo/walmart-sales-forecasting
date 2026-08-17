@@ -36,14 +36,26 @@ Three files, merged on Store / Date (and Dept where applicable):
 
 ## Key Findings
 
-*(To be filled in once the notebook has been run against the real dataset —
-placeholders below show the shape of what will go here.)*
+| Model | MAE | WMAE |
+|---|---|---|
+| Linear Regression | 1,451 | 1,496 |
+| Random Forest | **1,278** | **1,316** |
 
-- Best-performing model: **[TBD]**, WMAE of **[TBD]** vs **[TBD]** for the
-  linear regression baseline
-- Holiday weeks show a **[TBD]%** average sales uplift vs non-holiday weeks
-- Store Type **[TBD]** shows the strongest/most volatile seasonal pattern
-- Top predictive features: **[TBD]**
+- **Random Forest outperformed the linear baseline by ~12%** on WMAE (1,316
+  vs 1,496), the holiday-weighted metric used in the original Kaggle
+  competition.
+- **Holiday weeks show a 7.1% average sales uplift** vs non-holiday weeks.
+- **Prior-year seasonal history dominates the model** — `Sales_Lag52` (same
+  store/dept, same week one year prior) is by far the strongest predictor,
+  followed by `Sales_Lag1` (previous week). Together these two lag features
+  account for the large majority of feature importance, while macroeconomic
+  inputs (CPI, unemployment, fuel price, temperature) contribute comparatively
+  little.
+- **Interpretation:** this indicates the model is primarily capturing
+  recurring seasonal/holiday patterns rather than macroeconomic drivers of
+  demand — a realistic and common finding in retail forecasting, and a
+  reasonable basis for short-horizon (next-quarter) forecasting where recent
+  history is the strongest signal available.
 
 ## Repository Structure
 
